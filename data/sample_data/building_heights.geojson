@@ -1,0 +1,326 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "building_id": "B001",
+        "height": 15.0,
+        "name": "Building A - Office Block",
+        "floors": 5,
+        "construction_year": 2015,
+        "type": "commercial"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [0, 0],
+            [20, 0],
+            [20, 30],
+            [0, 30],
+            [0, 0]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "building_id": "B002",
+        "height": 12.0,
+        "name": "Building B - Residential",
+        "floors": 4,
+        "construction_year": 2018,
+        "type": "residential"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-10, 40],
+            [10, 40],
+            [10, 60],
+            [-10, 60],
+            [-10, 40]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "building_id": "B003",
+        "height": 20.0,
+        "name": "Building C - High-rise Tower",
+        "floors": 7,
+        "construction_year": 2020,
+        "type": "commercial"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [25, 45],
+            [40, 45],
+            [40, 65],
+            [25, 65],
+            [25, 45]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "building_id": "B004",
+        "height": 8.0,
+        "name": "Building D - Warehouse",
+        "floors": 2,
+        "construction_year": 2012,
+        "type": "industrial"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-25, -10],
+            [-5, -10],
+            [-5, 10],
+            [-25, 10],
+            [-25, -10]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "building_id": "B005",
+        "height": 18.0,
+        "name": "Building E - Mixed Use",
+        "floors": 6,
+        "construction_year": 2019,
+        "type": "mixed"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [45, 5],
+            [65, 5],
+            [65, 25],
+            [45, 25],
+            [45, 5]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "building_id": "B006",
+        "height": 10.0,
+        "name": "Building F - Retail Center",
+        "floors": 3,
+        "construction_year": 2016,
+        "type": "commercial"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-20, -30],
+            [0, -30],
+            [0, -15],
+            [-20, -15],
+            [-20, -30]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "building_id": "B007",
+        "height": 25.0,
+        "name": "Building G - Tall Structure",
+        "floors": 8,
+        "construction_year": 2021,
+        "type": "commercial"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [50, -20],
+            [70, -20],
+            [70, -5],
+            [50, -5],
+            [50, -20]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "building_id": "B008",
+        "height": 6.0,
+        "name": "Building H - Single Story",
+        "floors": 1,
+        "construction_year": 2010,
+        "type": "industrial"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-35, 20],
+            [-20, 20],
+            [-20, 35],
+            [-35, 35],
+            [-35, 20]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "building_id": "B009",
+        "height": 14.0,
+        "name": "Building I - Apartment Complex",
+        "floors": 5,
+        "construction_year": 2017,
+        "type": "residential"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [30, -35],
+            [45, -35],
+            [45, -22],
+            [30, -22],
+            [30, -35]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "building_id": "B010",
+        "height": 16.0,
+        "name": "Building J - Corporate Office",
+        "floors": 5,
+        "construction_year": 2019,
+        "type": "commercial"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-5, -45],
+            [15, -45],
+            [15, -28],
+            [-5, -28],
+            [-5, -45]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "building_id": "TREE001",
+        "height": 12.0,
+        "name": "Tree Cluster North",
+        "floors": 0,
+        "construction_year": null,
+        "type": "vegetation"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-15, 65],
+            [-10, 65],
+            [-10, 70],
+            [-15, 70],
+            [-15, 65]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "building_id": "TREE002",
+        "height": 10.0,
+        "name": "Tree Cluster East",
+        "floors": 0,
+        "construction_year": null,
+        "type": "vegetation"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [70, 35],
+            [75, 35],
+            [75, 40],
+            [70, 40],
+            [70, 35]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "building_id": "WALL001",
+        "height": 3.0,
+        "name": "Boundary Wall South",
+        "floors": 0,
+        "construction_year": 2015,
+        "type": "wall"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-40, -50],
+            [80, -50],
+            [80, -49],
+            [-40, -49],
+            [-40, -50]
+          ]
+        ]
+      }
+    }
+  ],
+  "crs": {
+    "type": "name",
+    "properties": {
+      "name": "EPSG:32643"
+    }
+  },
+  "metadata": {
+    "description": "Sample building heights data for shadow analysis testing",
+    "location": "Generic urban area (coordinates in meters, UTM Zone 43N)",
+    "pv_installation_area": {
+      "center": [50, 0],
+      "width": 40,
+      "length": 60,
+      "description": "Recommended PV installation area in the center-east region"
+    },
+    "units": {
+      "height": "meters",
+      "coordinates": "meters (UTM projection)"
+    },
+    "created": "2024-11-11",
+    "version": "1.0"
+  }
+}
