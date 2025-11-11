@@ -1,0 +1,57 @@
+# Core Web Framework
+streamlit>=1.28.0
+streamlit-folium>=0.15.0
+
+# PDF Generation
+reportlab>=4.0.0
+PyPDF2>=3.0.0
+
+# Word Document Generation
+python-docx>=1.1.0
+
+# PowerPoint Generation
+python-pptx>=0.6.23
+
+# Excel Export
+openpyxl>=3.1.0
+xlsxwriter>=3.1.0
+
+# Template Engine
+jinja2>=3.1.2
+
+# Data Processing
+pandas>=2.1.0
+numpy>=1.24.0
+
+# Visualization
+matplotlib>=3.8.0
+plotly>=5.17.0
+seaborn>=0.12.0
+
+# Geospatial (for integration with other modules)
+folium>=0.15.0
+geopandas>=0.14.0
+
+# Date/Time
+python-dateutil>=2.8.2
+
+# Image Processing
+Pillow>=10.0.0
+
+# PDF Digital Signatures (optional)
+pypdf>=3.17.0
+
+# Progress Bars
+tqdm>=4.66.0
+
+# Testing
+pytest>=7.4.0
+pytest-cov>=4.1.0
+
+# Code Quality
+black>=23.0.0
+flake8>=6.1.0
+mypy>=1.5.0
+
+# Environment
+python-dotenv>=1.0.0
