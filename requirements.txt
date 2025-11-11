@@ -1,0 +1,68 @@
+# Solar PPA Financial Platform - Requirements
+# GenSpark AI Orchestration Layer and Core Dependencies
+
+# Web Framework
+streamlit>=1.28.0
+streamlit-option-menu>=0.3.6
+
+# AI/ML Dependencies
+aiohttp>=3.9.0
+tenacity>=8.2.3
+
+# Data Processing
+pandas>=2.0.0
+numpy>=1.24.0
+
+# Plotting and Visualization
+matplotlib>=3.7.0
+seaborn>=0.12.0
+plotly>=5.14.0
+
+# Testing
+pytest>=7.4.0
+pytest-asyncio>=0.21.0
+pytest-cov>=4.1.0
+pytest-mock>=3.11.0
+
+# Code Quality
+black>=23.7.0
+flake8>=6.1.0
+pylint>=2.17.0
+mypy>=1.4.0
+
+# Documentation
+sphinx>=7.1.0
+sphinx-rtd-theme>=1.3.0
+
+# Utilities
+python-dotenv>=1.0.0
+pyyaml>=6.0
+toml>=0.10.2
+
+# Data Validation
+pydantic>=2.0.0
+
+# Async Support
+asyncio>=3.4.3
+
+# JSON/Data Handling
+jsonschema>=4.19.0
+
+# Date/Time
+python-dateutil>=2.8.2
+
+# Optional: PDF Export (if implementing PDF reports)
+# weasyprint>=59.0
+# reportlab>=4.0.0
+
+# Optional: DOCX Export (if implementing Word reports)
+# python-docx>=0.8.11
+
+# Optional: Advanced NLP (if needed for enhanced parsing)
+# nltk>=3.8.1
+# spacy>=3.6.0
+
+# Development Dependencies
+ipython>=8.14.0
+jupyter>=1.0.0
+notebook>=7.0.0
