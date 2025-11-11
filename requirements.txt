@@ -1,0 +1,37 @@
+# Core dependencies
+numpy>=1.24.0
+pandas>=2.0.0
+scipy>=1.10.0
+numpy-financial>=1.0.0
+
+# Data visualization
+matplotlib>=3.7.0
+seaborn>=0.12.0
+plotly>=5.14.0
+
+# Streamlit and web components
+streamlit>=1.28.0
+streamlit-aggrid>=0.3.4
+
+# Excel and document handling
+openpyxl>=3.1.0
+xlsxwriter>=3.1.0
+python-pptx>=0.6.21
+
+# PDF generation
+reportlab>=4.0.0
+fpdf2>=2.7.0
+
+# Date and time utilities
+python-dateutil>=2.8.2
+
+# Testing
+pytest>=7.4.0
+pytest-cov>=4.1.0
+
+# Type hints and validation
+pydantic>=2.0.0
+typing-extensions>=4.7.0
+
+# Utilities
+tqdm>=4.65.0
