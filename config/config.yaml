@@ -1,0 +1,102 @@
+# Solar PPA Financial Platform Configuration
+
+# Financial Parameters
+financial:
+  capex_per_kw: 48000  # INR per kW
+  opex_percentage: 1.25  # % of CAPEX annually
+  debt_percentage: 70.0  # % of CAPEX
+  debt_interest_rate: 9.75  # % per annum
+  debt_tenure_years: 7
+  ppa_tariff: 7.0  # INR per kWh
+  ppa_escalation: 3.0  # % annually
+  target_irr: 44.58  # %
+  target_lcoe: 3.83  # INR per kWh
+  target_payback: 2.17  # years
+  project_life: 25  # years
+
+# Performance Parameters
+performance:
+  pr_min: 75.0  # Performance Ratio minimum %
+  pr_max: 85.0  # Performance Ratio maximum %
+  pr_default: 80.0  # Default PR %
+  degradation_min: 0.5  # % per year
+  degradation_max: 1.0  # % per year
+  degradation_default: 0.8  # % per year
+  temperature_coefficient: -0.4  # % per °C
+  soiling_loss: 2.0  # %
+  inverter_efficiency: 98.0  # %
+  transformer_loss: 1.5  # %
+  transmission_loss: 1.0  # %
+
+# Solar Layout Parameters
+layout:
+  gcr_min: 0.3  # Ground Coverage Ratio
+  gcr_max: 0.5
+  gcr_default: 0.4
+  dc_ac_ratio_min: 1.1
+  dc_ac_ratio_max: 1.3
+  dc_ac_ratio_default: 1.25
+  module_width: 1.0  # meters
+  module_height: 2.0  # meters
+  row_spacing_min: 2.0  # meters
+  row_spacing_max: 6.0  # meters
+  azimuth_default: 180  # degrees (South)
+  tilt_default: 20  # degrees
+
+# Weather API Configuration
+weather:
+  openweathermap:
+    enabled: true
+    api_key: ${OPENWEATHERMAP_API_KEY}
+  tomorrow_io:
+    enabled: true
+    api_key: ${TOMORROW_IO_API_KEY}
+  open_meteo:
+    enabled: true
+  google_solar:
+    enabled: true
+    api_key: ${GOOGLE_MAPS_API_KEY}
+
+# Risk Assessment Weights
+risk:
+  weights:
+    earthquake: 0.20
+    flood: 0.20
+    cyclone: 0.15
+    lightning: 0.15
+    hailstorm: 0.15
+    landslide: 0.15
+
+  thresholds:
+    low: 3.0
+    medium: 6.0
+    high: 8.0
+
+# Database Configuration
+database:
+  url: sqlite:///data/databases/solar_ppa.db
+  echo: false
+  pool_size: 5
+  max_overflow: 10
+
+# Export Configuration
+export:
+  pdf_template: data/templates/report_template.html
+  word_template: data/templates/report_template.docx
+  powerpoint_template: data/templates/presentation_template.pptx
+  excel_template: data/templates/financial_model.xlsx
+
+# Standards Reference
+standards:
+  shading: IEC 61724
+  lightning: IEC 62305
+  wind_loads: IS 875
+  electrical: NEC/IEC
+
+# UI Configuration
+ui:
+  theme: light
+  primary_color: "#FF6B35"
+  secondary_color: "#004E89"
+  page_icon: "☀️"
+  layout: wide
