@@ -205,3 +205,25 @@ cython_debug/
 marimo/_static/
 marimo/_lsp/
 __marimo__/
+
+# Streamlit
+.streamlit/secrets.toml
+.streamlit/credentials.toml
+
+# Application-specific
+config/api_keys.yaml
+data/
+logs/
+*.db
+*.sqlite
+*.sqlite3
+
+# Export files
+exports/
+*.geojson
+*.kml
+*.kmz
+
+# Temporary files
+temp/
+tmp/

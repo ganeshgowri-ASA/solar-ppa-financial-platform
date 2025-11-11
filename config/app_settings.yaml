@@ -1,0 +1,142 @@
+# Application Settings Configuration
+
+app:
+  name: "Solar PPA Financial Platform"
+  version: "1.0.0"
+  environment: "development"  # development, staging, production
+  debug: true
+
+# Site Survey Module Settings
+site_survey:
+  # Default map configuration
+  map:
+    default_center:
+      latitude: 20.5937  # India center
+      longitude: 78.9629
+    default_zoom: 5
+    min_zoom: 3
+    max_zoom: 20
+    tile_layer: "OpenStreetMap"  # Options: OpenStreetMap, CartoDB, Stamen
+    
+  # Alternative tile layers
+  tile_layers:
+    satellite: "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"
+    openstreetmap: "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+    cartodb: "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png"
+  
+  # Area calculation units
+  units:
+    default: "sqm"  # Default unit for display
+    available:
+      - sqm       # Square meters
+      - sqft      # Square feet
+      - acres     # Acres
+      - hectares  # Hectares
+    
+  # Conversion factors (to square meters)
+  conversions:
+    sqm: 1.0
+    sqft: 0.092903
+    acres: 4046.86
+    hectares: 10000.0
+  
+  # Boundary validation
+  validation:
+    min_area_sqm: 100.0        # Minimum site area in square meters
+    max_area_sqm: 10000000.0   # Maximum site area (10 sq km)
+    min_points: 3              # Minimum points for a valid polygon
+    max_points: 1000           # Maximum points to prevent performance issues
+    
+  # Setback calculations
+  setbacks:
+    default_distance_m: 5.0    # Default setback distance in meters
+    min_distance_m: 0.0
+    max_distance_m: 50.0
+    
+  # Multi-sector splitting
+  sectors:
+    max_sectors: 10
+    default_sectors: 2
+
+# Database Configuration
+database:
+  type: "sqlite"  # Options: sqlite, postgresql
+  sqlite:
+    path: "data/solar_ppa.db"
+    check_same_thread: false
+  postgresql:
+    host: "localhost"
+    port: 5432
+    database: "solar_ppa_db"
+    # Credentials loaded from api_keys.yaml
+    
+# Logging Configuration
+logging:
+  level: "INFO"  # DEBUG, INFO, WARNING, ERROR, CRITICAL
+  format: "{time:YYYY-MM-DD HH:mm:ss} | {level: <8} | {name}:{function}:{line} - {message}"
+  rotation: "10 MB"
+  retention: "30 days"
+  log_dir: "logs"
+  log_file: "app.log"
+
+# Export Settings
+export:
+  formats:
+    - geojson
+    - kml
+    - csv
+  default_format: "geojson"
+  output_dir: "exports"
+  include_metadata: true
+
+# Session Settings
+session:
+  timeout_minutes: 60
+  max_sites_per_session: 50
+  cache_enabled: true
+  cache_ttl_seconds: 3600
+
+# UI Configuration
+ui:
+  theme: "light"  # Options: light, dark
+  page_icon: "🌞"
+  layout: "wide"  # Options: centered, wide
+  sidebar_state: "expanded"  # Options: auto, expanded, collapsed
+  
+  # Custom CSS
+  custom_css:
+    primary_color: "#FF4B4B"
+    background_color: "#FFFFFF"
+    secondary_background_color: "#F0F2F6"
+    text_color: "#262730"
+    font: "sans-serif"
+
+# Feature Flags
+features:
+  site_survey: true
+  financial_modeling: false  # Future module
+  energy_yield: false        # Future module
+  compliance: false          # Future module
+
+# API Configuration
+api:
+  timeout_seconds: 30
+  max_retries: 3
+  retry_delay_seconds: 1
+  rate_limit:
+    requests_per_minute: 60
+    
+# Performance Settings
+performance:
+  enable_caching: true
+  cache_ttl_seconds: 3600
+  max_concurrent_requests: 5
+  geometry_simplification_tolerance: 0.0001
+
+# Security Settings
+security:
+  enable_https: false  # Enable in production
+  session_secret_key: "change-this-in-production"
+  allowed_origins:
+    - "http://localhost:8501"
+    - "http://127.0.0.1:8501"
