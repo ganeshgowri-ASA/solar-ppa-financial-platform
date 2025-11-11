@@ -1,0 +1,33 @@
+# Solar PPA Financial Platform - Requirements
+# AutoCAD Layout Designer Module Dependencies
+
+# Core CAD and DXF handling
+ezdxf>=1.1.0
+
+# Geometric operations
+shapely>=2.0.0
+
+# Numerical computing
+numpy>=1.24.0
+
+# Visualization
+matplotlib>=3.7.0
+
+# Streamlit for web interface
+streamlit>=1.28.0
+
+# Additional utilities
+pandas>=2.0.0
+
+# Testing
+pytest>=7.4.0
+pytest-cov>=4.1.0
+
+# Optional: Advanced visualization
+plotly>=5.17.0
+
+# Optional: Geographic operations (if needed for site data)
+# geopandas>=0.14.0
+
+# Optional: PDF generation (for reports)
+# reportlab>=4.0.0
