@@ -1,0 +1,7 @@
+# Ignore all cache files
+*.json
+*.cache
+
+# But keep the directory
+!.gitignore
+!README.md

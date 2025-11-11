@@ -1,0 +1,59 @@
+# Solar PPA Financial Platform - Requirements
+
+# Core Python Libraries
+python-dateutil>=2.8.2
+pytz>=2023.3
+
+# Web Framework - Streamlit
+streamlit>=1.28.0
+streamlit-option-menu>=0.3.6
+
+# Data Processing
+pandas>=2.0.0
+numpy>=1.24.0
+openpyxl>=3.1.0  # Excel support
+
+# API and HTTP Requests
+requests>=2.31.0
+urllib3>=2.0.0
+
+# Data Visualization
+plotly>=5.17.0
+matplotlib>=3.7.0
+seaborn>=0.12.0
+
+# Weather Integration
+# (All APIs work with standard requests library)
+
+# Financial Calculations
+scipy>=1.11.0
+
+# Utilities
+python-dotenv>=1.0.0  # Environment variable management
+pyyaml>=6.0  # Configuration files
+
+# Testing
+pytest>=7.4.0
+pytest-cov>=4.1.0
+pytest-mock>=3.11.0
+
+# Code Quality
+black>=23.7.0  # Code formatting
+flake8>=6.1.0  # Linting
+mypy>=1.5.0  # Type checking
+
+# Documentation
+sphinx>=7.1.0  # Documentation generation
+sphinx-rtd-theme>=1.3.0
+
+# Development Tools
+ipython>=8.14.0
+jupyter>=1.0.0
+notebook>=7.0.0
+
+# Geographic Data (if needed for location services)
+geopy>=2.3.0
+
+# Additional utilities
+tqdm>=4.66.0  # Progress bars
+colorama>=0.4.6  # Colored terminal output
