@@ -1,0 +1,54 @@
+[flake8]
+# Flake8 configuration for code quality checks
+
+# Maximum line length
+max-line-length = 100
+
+# Maximum complexity
+max-complexity = 15
+
+# Exclude patterns
+exclude =
+    .git,
+    __pycache__,
+    .pytest_cache,
+    .venv,
+    venv,
+    virtualenv,
+    build,
+    dist,
+    *.egg-info,
+    htmlcov,
+    .coverage,
+    .tox
+
+# Ignore specific errors
+ignore =
+    # E203: whitespace before ':'  (conflicts with black)
+    E203,
+    # E501: line too long (handled by black)
+    E501,
+    # W503: line break before binary operator (conflicts with black)
+    W503,
+    # E231: missing whitespace after ',' (conflicts with black)
+    E231
+
+# Select error codes to check
+select = E,W,F,C
+
+# Per-file ignores
+per-file-ignores =
+    __init__.py:F401
+    tests/*:F401,F811
+
+# Show source code for each error
+show-source = True
+
+# Show pep8 name for each error
+show-pep8 = True
+
+# Count errors
+count = True
+
+# Statistics
+statistics = True

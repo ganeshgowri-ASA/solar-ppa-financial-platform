@@ -1,0 +1,214 @@
+{
+  "test_projects": [
+    {
+      "project_id": "PROJ-001",
+      "project_name": "Delhi Industrial Rooftop Solar",
+      "site": {
+        "latitude": 28.6139,
+        "longitude": 77.2090,
+        "elevation": 216,
+        "area_sqm": 10000,
+        "roof_type": "flat_concrete",
+        "grid_voltage": 11000
+      },
+      "system": {
+        "capacity_kwp": 500,
+        "panel_wattage": 540,
+        "num_panels": 926,
+        "inverter_capacity": 110,
+        "num_inverters": 5,
+        "mounting": "fixed_tilt",
+        "tilt_angle": 20,
+        "azimuth": 180
+      },
+      "financial": {
+        "tariff": 4.5,
+        "ppa_years": 25,
+        "capex": 23000000,
+        "debt_ratio": 0.70,
+        "debt_rate": 0.105,
+        "debt_tenure": 15
+      },
+      "expected_results": {
+        "annual_generation_kwh": 750000,
+        "capacity_utilization_factor": 0.171,
+        "lcoe": 3.85,
+        "equity_irr": 16.2,
+        "payback_period": 8.5
+      }
+    },
+    {
+      "project_id": "PROJ-002",
+      "project_name": "Mumbai Commercial Solar",
+      "site": {
+        "latitude": 19.0760,
+        "longitude": 72.8777,
+        "elevation": 14,
+        "area_sqm": 5000,
+        "roof_type": "metal_sheet",
+        "grid_voltage": 415
+      },
+      "system": {
+        "capacity_kwp": 250,
+        "panel_wattage": 540,
+        "num_panels": 463,
+        "inverter_capacity": 50,
+        "num_inverters": 5,
+        "mounting": "fixed_tilt",
+        "tilt_angle": 15,
+        "azimuth": 180
+      },
+      "financial": {
+        "tariff": 5.0,
+        "ppa_years": 20,
+        "capex": 11500000,
+        "debt_ratio": 0.65,
+        "debt_rate": 0.11,
+        "debt_tenure": 12
+      },
+      "expected_results": {
+        "annual_generation_kwh": 365000,
+        "capacity_utilization_factor": 0.167,
+        "lcoe": 4.10,
+        "equity_irr": 15.5,
+        "payback_period": 9.2
+      }
+    }
+  ],
+  "solar_irradiance_benchmarks": {
+    "delhi": {
+      "annual_ghi_kwh_m2": 1900,
+      "annual_dni_kwh_m2": 1700,
+      "peak_sun_hours": 5.2
+    },
+    "mumbai": {
+      "annual_ghi_kwh_m2": 1850,
+      "annual_dni_kwh_m2": 1650,
+      "peak_sun_hours": 5.1
+    },
+    "bangalore": {
+      "annual_ghi_kwh_m2": 1950,
+      "annual_dni_kwh_m2": 1750,
+      "peak_sun_hours": 5.4
+    },
+    "chennai": {
+      "annual_ghi_kwh_m2": 1900,
+      "annual_dni_kwh_m2": 1700,
+      "peak_sun_hours": 5.2
+    }
+  },
+  "validation_cases": {
+    "lcoe_calculation": {
+      "inputs": {
+        "total_capex": 23000000,
+        "annual_opex": 445000,
+        "annual_generation_kwh": 750000,
+        "degradation_rate": 0.005,
+        "discount_rate": 0.10,
+        "project_life": 25
+      },
+      "expected_lcoe": 3.85
+    },
+    "irr_calculation": {
+      "cash_flows": [-6900000, 800000, 850000, 900000, 950000, 1000000],
+      "expected_irr": 0.162
+    },
+    "cable_sizing": {
+      "dc_circuit": {
+        "current": 32,
+        "length": 100,
+        "voltage_drop_percent": 1.0,
+        "expected_size_sqmm": 4
+      },
+      "ac_circuit": {
+        "current": 400,
+        "length": 50,
+        "voltage_drop_percent": 1.0,
+        "expected_size_sqmm": 185
+      }
+    }
+  },
+  "risk_assessment_data": {
+    "low_risk_site": {
+      "location": "Bangalore",
+      "cyclone_zone": 0,
+      "seismic_zone": 2,
+      "flood_prone": false,
+      "expected_score": 3.5
+    },
+    "medium_risk_site": {
+      "location": "Delhi",
+      "cyclone_zone": 0,
+      "seismic_zone": 4,
+      "flood_prone": true,
+      "expected_score": 6.5
+    },
+    "high_risk_site": {
+      "location": "Kolkata",
+      "cyclone_zone": 2,
+      "seismic_zone": 3,
+      "flood_prone": true,
+      "expected_score": 8.5
+    }
+  },
+  "shadow_loss_benchmarks": {
+    "no_shading": {
+      "description": "Open field, no obstacles",
+      "expected_loss_percent": 0.5
+    },
+    "minimal_shading": {
+      "description": "Few distant obstacles",
+      "expected_loss_percent": 2.0
+    },
+    "moderate_shading": {
+      "description": "Some nearby obstacles",
+      "expected_loss_percent": 5.0
+    },
+    "significant_shading": {
+      "description": "Multiple obstacles, trees",
+      "expected_loss_percent": 10.0
+    }
+  },
+  "panel_specifications": {
+    "longi_540w": {
+      "model": "LR5-72HPH-540M",
+      "power": 540,
+      "efficiency": 20.8,
+      "v_mpp": 41.8,
+      "i_mpp": 12.92,
+      "v_oc": 49.9,
+      "i_sc": 13.72,
+      "temp_coeff_power": -0.34,
+      "area_m2": 2.59
+    },
+    "jinko_550w": {
+      "model": "JKM550M-7RL4",
+      "power": 550,
+      "efficiency": 21.2,
+      "v_mpp": 42.05,
+      "i_mpp": 13.08,
+      "v_oc": 50.25,
+      "i_sc": 13.95,
+      "temp_coeff_power": -0.35,
+      "area_m2": 2.59
+    }
+  },
+  "inverter_specifications": {
+    "sungrow_110kw": {
+      "model": "SG110CX",
+      "power": 110000,
+      "efficiency": 98.5,
+      "max_input_voltage": 1000,
+      "mppt_voltage_range": [200, 850],
+      "num_mppt": 9
+    },
+    "huawei_100kw": {
+      "model": "SUN2000-100KTL-M1",
+      "power": 100000,
+      "efficiency": 98.65,
+      "max_input_voltage": 1100,
+      "mppt_voltage_range": [200, 1000],
+      "num_mppt": 10
+    }
+  }
+}
