@@ -1,0 +1,31 @@
+manufacturer,model,type,capacity_kw,efficiency_pct,input_voltage_min_v,input_voltage_max_v,mppt_voltage_min_v,mppt_voltage_max_v,max_dc_power_kw,ac_output_voltage_v,num_mppt,strings_per_mppt,max_input_current_a,max_isc_a,cost_inr_per_kw,ip_rating,application,country
+Sungrow,SG250HX,Central,250,98.7,500,1500,600,1400,375,800,12,2,30,45,3500,IP66,Utility,India
+Sungrow,SG125HV,Central,125,98.6,500,1500,600,1400,187.5,800,10,2,30,45,3800,IP66,Utility,India
+Sungrow,SG110CX,String,110,98.4,180,1000,200,950,143,400,9,2,24,36,4200,IP66,Commercial,India
+Sungrow,SG50CX,String,50,98.2,180,1000,200,950,65,400,6,2,24,36,4500,IP65,Commercial,India
+Huawei,SUN2000-215KTL-H0,Central,215,98.8,500,1500,600,1400,322.5,800,20,1,25,37.5,3600,IP66,Utility,India
+Huawei,SUN2000-100KTL-M1,String,100,98.7,200,1000,240,950,130,400,10,2,22,33,4100,IP66,Commercial,China
+Huawei,SUN2000-60KTL-M0,String,60,98.5,200,1000,240,950,78,400,6,2,22,33,4400,IP65,Commercial,China
+ABB,PVS980-58,Central,980,98.9,450,1500,550,1450,1470,800,8,2,3400,5100,3200,IP54,Utility,Europe
+ABB,TRIO-50.0-TL-OUTD,String,50,98.3,330,1000,350,950,75,400,3,2,112,168,4600,IP65,Commercial,Europe
+SMA,SUNNY CENTRAL 2750-EV,Central,2750,98.8,600,1500,720,1400,4125,800,8,6,4700,7050,3000,IP54,Utility,Germany
+SMA,SUNNY TRIPOWER 60,String,60,98.4,330,1000,360,950,90,400,6,2,33,49.5,4400,IP65,Commercial,Germany
+Delta,M250HV,Central,250,98.7,550,1500,650,1400,375,800,12,2,30,45,3550,IP65,Utility,Taiwan
+Delta,M88H,String,88,98.5,200,1000,240,950,114.4,400,9,2,28,42,4250,IP65,Commercial,Taiwan
+KACO,blueplanet 125 TL3,String,125,98.5,450,1000,500,950,162.5,400,6,3,330,495,4100,IP65,Commercial,Germany
+Power Electronics,FS3500,Central,3500,98.9,600,1500,700,1400,5250,800,12,8,6000,9000,2900,IP54,Utility,Spain
+Sineng,SE250K-20,Central,250,98.7,500,1500,600,1400,375,800,20,1,25,37.5,3450,IP65,Utility,China
+Sineng,SE136K,String,136,98.6,200,1000,240,950,176.8,400,12,2,26,39,4000,IP65,Commercial,China
+Growatt,MAX 125KTL3-X LV,String,125,98.5,200,1000,240,950,162.5,400,9,2,30,45,4150,IP66,Commercial,China
+FIMER,PVS-100-TL,String,100,98.5,460,1000,520,950,130,400,4,2,400,600,4300,IP65,Commercial,Italy
+Chint Power,CPS SCH250KTL-DO,Central,250,98.7,520,1500,620,1400,375,800,12,2,32,48,3500,IP65,Utility,China
+Schneider Electric,CONEXT CL-250E,Central,250,98.6,450,1500,550,1400,375,800,10,2,280,420,3700,IP54,Utility,France
+Fronius,ECO 27.0-3-S,String,27,98.1,330,1000,380,950,40.5,400,2,3,37.5,56.3,5200,IP66,Commercial,Austria
+Enphase,IQ8PLUS-72-2-INT,Micro,0.3,97.5,16,60,16,60,0.39,230,1,1,14.5,21.8,18000,IP67,Residential,USA
+Enphase,IQ8M-72-2-INT,Micro,0.325,97.6,16,60,16,60,0.42,230,1,1,15,22.5,17500,IP67,Residential,USA
+SolarEdge,SE100K-INR01,String,100,98.8,450,1000,500,950,130,400,1,1,200,300,4800,IP65,Commercial,Israel
+SolarEdge,SE82.8K-INR0,String,82.8,98.8,450,1000,500,950,107.6,400,1,1,165,247.5,4900,IP65,Commercial,Israel
+Goodwe,GW250K-MT,Central,250,98.8,500,1500,600,1400,375,800,18,2,30,45,3600,IP66,Utility,China
+Goodwe,GW80K-MT,String,80,98.5,200,1000,240,950,104,400,6,2,26,39,4300,IP65,Commercial,China
+Tata Power Solar,TP-100,String,100,98.3,200,1000,240,950,130,400,8,2,25,37.5,4400,IP65,Commercial,India
+Hitachi,HI-SEA PRO 250,Central,250,98.7,500,1500,600,1400,375,800,12,2,30,45,3650,IP65,Utility,Japan

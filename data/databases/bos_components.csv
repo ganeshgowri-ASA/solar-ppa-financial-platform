@@ -1,0 +1,51 @@
+category,manufacturer,model,specification,rating,unit,cost_inr,application,ip_rating,standard,description
+DCDB,Elmex,DCDB-12S,12 String Combiner,1000V/600A,Box,45000,Utility,IP65,IEC 62852,12 String Inputs with SPDs and Fuses
+DCDB,Elmex,DCDB-8S,8 String Combiner,1000V/400A,Box,32000,Commercial,IP65,IEC 62852,8 String Inputs with SPDs and Fuses
+DCDB,Larsen & Toubro,DCDB-16S,16 String Combiner,1500V/800A,Box,68000,Utility,IP65,IEC 62852,16 String Inputs with SPDs and Fuses
+DCDB,Schneider Electric,DCDB-6S,6 String Combiner,1000V/300A,Box,28000,Residential,IP54,IEC 62852,6 String Inputs with SPDs and Fuses
+ACDB,Elmex,ACDB-250A,AC Distribution Board,800V/250A,Box,55000,Commercial,IP65,IEC 61439,MCBs MCCB ACB and SPDs
+ACDB,Elmex,ACDB-630A,AC Distribution Board,800V/630A,Box,95000,Utility,IP65,IEC 61439,MCBs MCCB ACB and SPDs
+ACDB,Larsen & Toubro,ACDB-400A,AC Distribution Board,800V/400A,Box,72000,Commercial,IP65,IEC 61439,MCBs MCCB ACB and SPDs
+ACDB,Siemens,ACDB-160A,AC Distribution Board,415V/160A,Box,42000,Residential,IP54,IEC 61439,MCBs and SPDs
+SPD DC,Phoenix Contact,FLT-SEC-T1+T2-1000,DC Surge Protection,1000V,Device,8500,All,IP20,IEC 61643-11,Type 1+2 DC SPD
+SPD DC,Dehn,DEHNguard M TNC 1000,DC Surge Protection,1000V,Device,9200,All,IP20,IEC 61643-11,Type 1+2 DC SPD
+SPD DC,Phoenix Contact,FLT-SEC-T1+T2-1500,DC Surge Protection,1500V,Device,11500,Utility,IP20,IEC 61643-11,Type 1+2 DC SPD
+SPD AC,Phoenix Contact,FLT-SEC-T1+T2-3P+N,AC Surge Protection,415V,Device,7200,All,IP20,IEC 61643-11,Type 1+2 AC SPD 3P+N
+SPD AC,Dehn,DEHNguard M TNC 275,AC Surge Protection,415V,Device,7800,All,IP20,IEC 61643-11,Type 1+2 AC SPD 3P+N
+MCB,Schneider Electric,Acti 9 iC60N,AC MCB,6-63A,Device,850,All,IP20,IEC 60898,Miniature Circuit Breaker
+MCCB,Schneider Electric,EasyPact CVS,AC MCCB,100-630A,Device,8500,All,IP30,IEC 60947-2,Molded Case Circuit Breaker
+DC Fuse,Mersen,PV-10M38F,DC Fuse,1000V/10A,Fuse,450,All,IP20,IEC 60269-6,PV Application Fuse
+DC Fuse,Mersen,PV-15M38F,DC Fuse,1000V/15A,Fuse,480,All,IP20,IEC 60269-6,PV Application Fuse
+DC Fuse,Mersen,PV-20M38F,DC Fuse,1000V/20A,Fuse,520,All,IP20,IEC 60269-6,PV Application Fuse
+DC Isolator,Siemens,3LD2504-0TL53,DC Isolator,1000V/400A,Device,18500,All,IP65,IEC 60947-3,Load Break Switch
+AC Isolator,Siemens,3KA5830-1GE01,AC Isolator,415V/100A,Device,6500,All,IP65,IEC 60947-3,Load Break Switch
+Mounting-Fixed Tilt,Mahindra Susten,Fixed Tilt-Ground,Ground Mount Structure,5-15deg,kW,4500,Ground,NA,IS 2062,Hot Dip Galvanized Steel
+Mounting-Fixed Tilt,Mahindra Susten,Fixed Tilt-Roof,Rooftop Structure,10-15deg,kW,3800,Rooftop,NA,IS 2062,Hot Dip Galvanized Steel
+Mounting-Fixed Tilt,Waaree,Fixed Tilt-Ground,Ground Mount Structure,5-15deg,kW,4200,Ground,NA,IS 2062,Hot Dip Galvanized Steel
+Mounting-Tracker,Soltec,SF7 Bifacial,Single-Axis Tracker,0-60deg,kW,8500,Ground,NA,ASCE 7-16,Single Axis Solar Tracker
+Mounting-Tracker,Nextracker,NX Horizon,Single-Axis Tracker,0-60deg,kW,9200,Ground,NA,ASCE 7-16,Single Axis Solar Tracker
+Mounting-Tracker,Array Technologies,DuraTrack HZ v3,Single-Axis Tracker,0-60deg,kW,8800,Ground,NA,ASCE 7-16,Single Axis Solar Tracker
+Monitoring-Plant,Solar Analytics,Plant Monitoring,Plant Level SCADA,NA,Plant,450000,Utility,NA,NA,Plant Level Monitoring System
+Monitoring-String,SolarEdge,String Monitor,String Level Monitoring,NA,String,2800,All,IP65,NA,String Level Monitoring
+Monitoring-Module,Tigo,Module Optimizer,Module Level Monitoring,NA,Module,1200,All,IP68,NA,Module Level MLPE
+Weather Station,Kipp & Zonen,SOLYS 2,Weather Station,NA,Station,650000,Utility,IP65,ISO 9060,Irradiance Temp Wind Humidity
+Weather Station,Hukseflux,SR30-D2,Pyranometer,NA,Device,85000,All,IP67,ISO 9060,Class A Pyranometer
+Weather Station,Delta Ohm,HD52.3D,Weather Sensor,NA,Device,45000,All,IP65,NA,Irradiance and Temp Sensor
+Lightning Arrestor,Phoenix Contact,TRABTECH MEK-25,Lightning Protection,NA,Device,3500,All,IP65,IEC 62305,Lightning Arrestor Rod
+Lightning Arrestor,Indelec,Pulsar 60,ESE Lightning,60micro-sec,Device,28000,All,IP65,NF C 17-102,Early Streamer Emission
+Earthing Rod,Erico,GEM Ground Rod,Earthing Rod,3m x 14mm,Piece,1800,All,NA,IS 3043,Copper Bonded Steel Rod
+Earthing Electrode,Erico,CADWELD Plus,Exothermic Weld,NA,Connection,180,All,NA,IS 3043,Welding Material
+Earthing Chemical,Erico,GEM Ground,Earthing Compound,25kg,Bag,2200,All,NA,IS 3043,Bentonite Compound
+Earthing Strip,Erico,Copper Strip,Earthing Strip,25x3mm,Meter,320,All,NA,IS 3043,Copper Flat Strip
+Inverter Transformer,Schneider,Trihal Cast Resin,Transformer,50-2500kVA,kVA,8500,All,IP21,IEC 60076,Step Up Transformer
+Junction Box,Hensel,KV Junction Box,PV Junction Box,1000V,Box,850,All,IP67,IEC 62790,String Junction Box
+Cable Tray,Legrand,Cablofil CM30,Cable Tray,300mm,Meter,450,All,NA,IEC 61537,Galvanized Cable Tray
+Conduit,Precision,PVC Conduit,Cable Conduit,50mm,Meter,85,All,NA,IS 9537,Electrical Conduit
+Connector DC,MC4,MC4 Connector,DC Connector,1000V/30A,Pair,85,All,IP67,TUV certified,Male Female Pair
+Connector DC,Amphenol,H4 Connector,DC Connector,1500V/45A,Pair,125,Utility,IP68,TUV certified,Male Female Pair
+Combiner Box,Schneider,SolarEdge CB,Combiner Box,1000V/100A,Box,15500,All,IP65,IEC 62852,4-8 String Combiner
+AC Contactor,Schneider,TeSys D,AC Contactor,415V/100A,Device,3200,All,IP20,IEC 60947-4,Magnetic Contactor
+Energy Meter,Schneider,PM5300,Power Meter,415V,Device,18500,All,IP51,IEC 61557,Multifunction Meter
+Energy Meter,L&T,EM6400,Energy Meter,415V,Device,8500,All,IP51,IS 16444,Bidirectional Meter
+Fire Suppression,Minimax,ABC Powder,Fire Extinguisher,9kg,Device,3500,All,NA,IS 15683,Dry Chemical Extinguisher
+Safety Signage,Custom,Warning Signs,Safety Signs,NA,Set,5000,All,NA,IS 2551,Electrical Safety Signs
