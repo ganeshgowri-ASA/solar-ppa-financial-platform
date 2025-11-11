@@ -1,0 +1,231 @@
+# MkDocs Configuration for Solar PPA Financial Platform
+
+# Project information
+site_name: Solar PPA Financial Platform
+site_url: https://ganeshgowri-ASA.github.io/solar-ppa-financial-platform
+site_author: ganeshgowri-ASA
+site_description: Professional-grade web application for comprehensive solar PV project development and financial analysis
+
+# Repository
+repo_name: ganeshgowri-ASA/solar-ppa-financial-platform
+repo_url: https://github.com/ganeshgowri-ASA/solar-ppa-financial-platform
+edit_uri: edit/main/docs/
+
+# Copyright
+copyright: Copyright &copy; 2025 ganeshgowri-ASA
+
+# Configuration
+theme:
+  name: material
+  language: en
+  palette:
+    # Palette toggle for light mode
+    - scheme: default
+      primary: orange
+      accent: deep orange
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    # Palette toggle for dark mode
+    - scheme: slate
+      primary: orange
+      accent: deep orange
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+  font:
+    text: Roboto
+    code: Roboto Mono
+  icon:
+    logo: material/solar-power
+    repo: fontawesome/brands/github
+  features:
+    - navigation.instant
+    - navigation.tracking
+    - navigation.tabs
+    - navigation.tabs.sticky
+    - navigation.sections
+    - navigation.expand
+    - navigation.top
+    - navigation.footer
+    - search.suggest
+    - search.highlight
+    - search.share
+    - toc.follow
+    - content.code.copy
+    - content.code.annotate
+
+# Plugins
+plugins:
+  - search:
+      lang: en
+      separator: '[\s\-,:!=\[\]()"/]+|(?!\b)(?=[A-Z][a-z])|\.(?!\d)|&[lg]t;'
+  - minify:
+      minify_html: true
+  - git-revision-date-localized:
+      enable_creation_date: true
+  - mkdocstrings:
+      handlers:
+        python:
+          options:
+            docstring_style: google
+            show_source: true
+            show_root_heading: true
+
+# Extensions
+markdown_extensions:
+  - abbr
+  - admonition
+  - attr_list
+  - def_list
+  - footnotes
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+      toc_depth: 3
+  - pymdownx.arithmatex:
+      generic: true
+  - pymdownx.betterem:
+      smart_enable: all
+  - pymdownx.caret
+  - pymdownx.details
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  - pymdownx.highlight:
+      anchor_linenums: true
+      line_spans: __span
+      pygments_lang_class: true
+  - pymdownx.inlinehilite
+  - pymdownx.keys
+  - pymdownx.mark
+  - pymdownx.smartsymbols
+  - pymdownx.snippets
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - pymdownx.tilde
+
+# Extra
+extra:
+  version:
+    provider: mike
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/ganeshgowri-ASA/solar-ppa-financial-platform
+    - icon: fontawesome/solid/globe
+      link: https://ganeshgowri-ASA.github.io/solar-ppa-financial-platform
+  analytics:
+    provider: google
+    property: !ENV GOOGLE_ANALYTICS_KEY
+  consent:
+    title: Cookie consent
+    description: >-
+      We use cookies to recognize your repeated visits and preferences, as well
+      as to measure the effectiveness of our documentation and whether users
+      find what they're searching for. With your consent, you're helping us to
+      make our documentation better.
+
+# Extra CSS
+extra_css:
+  - stylesheets/extra.css
+
+# Extra JavaScript
+extra_javascript:
+  - javascripts/extra.js
+  - javascripts/mathjax.js
+  - https://polyfill.io/v3/polyfill.min.js?features=es6
+  - https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js
+
+# Page tree
+nav:
+  - Home:
+    - Overview: index.md
+    - Features: features.md
+    - Quick Start: quickstart.md
+    - What's New: changelog.md
+
+  - Getting Started:
+    - Installation: installation.md
+    - Configuration: configuration.md
+    - First Project: first_project.md
+    - Troubleshooting: troubleshooting.md
+
+  - User Guide:
+    - Overview: user_guide/index.md
+    - Site Survey: user_guide/site_survey.md
+    - Solar Analysis: user_guide/solar_analysis.md
+    - Financial Modeling: user_guide/financial_modeling.md
+    - Design Tools: user_guide/design_tools.md
+    - Report Generation: user_guide/reports.md
+    - Best Practices: user_guide/best_practices.md
+
+  - API Reference:
+    - Overview: api/index.md
+    - Modules: api/modules.md
+    - Geospatial: api/geospatial.md
+    - Solar: api/solar.md
+    - Financial: api/financial.md
+    - Weather: api/weather.md
+    - CAD: api/cad.md
+    - Database: api/database.md
+    - Utilities: api/utilities.md
+    - REST API: api/rest_api.md
+
+  - Architecture:
+    - Overview: architecture/index.md
+    - System Design: architecture/system_design.md
+    - Data Flow: architecture/data_flow.md
+    - Module Architecture: architecture/modules.md
+    - Database Schema: architecture/database.md
+    - Security: architecture/security.md
+    - Performance: architecture/performance.md
+
+  - Deployment:
+    - Overview: deployment/index.md
+    - Streamlit Cloud: deployment/streamlit_cloud.md
+    - Docker: deployment/docker.md
+    - AWS: deployment/aws.md
+    - Google Cloud: deployment/google_cloud.md
+    - Heroku: deployment/heroku.md
+    - Kubernetes: deployment/kubernetes.md
+    - Configuration: deployment/configuration.md
+    - Monitoring: deployment/monitoring.md
+
+  - Development:
+    - Contributing: contributing.md
+    - Development Setup: development/setup.md
+    - Code Style: development/code_style.md
+    - Testing: development/testing.md
+    - Documentation: development/documentation.md
+    - Release Process: development/release.md
+
+  - Resources:
+    - FAQ: faq.md
+    - Glossary: glossary.md
+    - Solar Basics: resources/solar_basics.md
+    - Financial Concepts: resources/financial_concepts.md
+    - API Keys: resources/api_keys.md
+    - Data Sources: resources/data_sources.md
+    - External Tools: resources/external_tools.md
+    - Case Studies: resources/case_studies.md
+
+  - About:
+    - Project: about/project.md
+    - Team: about/team.md
+    - License: about/license.md
+    - Security: security.md
+    - Changelog: changelog.md
+    - Roadmap: about/roadmap.md
+
+# Watch additional files
+watch:
+  - src/
+  - docs/
