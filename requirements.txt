@@ -1,0 +1,15 @@
+# Core dependencies
+streamlit>=1.28.0
+pandas>=2.0.0
+numpy>=1.24.0
+
+# Visualization
+plotly>=5.17.0
+
+# Date/time utilities
+python-dateutil>=2.8.2
+
+# Optional: For PDF generation (requires system dependencies)
+# weasyprint>=59.0
+# Note: PDF generation in the app uses HTML export by default
+# For full PDF support, install wkhtmltopdf on the deployment server
