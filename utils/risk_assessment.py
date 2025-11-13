@@ -2,7 +2,7 @@
 Risk assessment utilities for solar PPA projects
 """
 import numpy as np
-from typing import Dict, List
+from typing import Dict, List, Optional
 from utils.config import RISK_WEIGHTS
 
 
@@ -521,4 +521,148 @@ def monte_carlo_risk_simulation(
             'min': np.min(revenue_results),
             'max': np.max(revenue_results)
         }
+    }
+
+
+def assess_module_quality_risk(
+    has_nh3_testing: bool = False,
+    nh3_test_passed: Optional[bool] = None,
+    power_degradation_percent: Optional[float] = None,
+    visual_defects_detected: bool = False,
+    module_certification_level: str = 'Standard',
+    manufacturer_tier: int = 2,
+    module_age_years: float = 0
+) -> Dict[str, any]:
+    """
+    Assess module quality risk based on NH3 testing and certifications
+    Integrates with AMMON-001 NH3 exposure testing system (IEC 62716)
+
+    Args:
+        has_nh3_testing: Whether NH3 corrosion testing has been performed
+        nh3_test_passed: Result of NH3 test (True/False/None if not tested)
+        power_degradation_percent: Power degradation from NH3 testing
+        visual_defects_detected: Whether critical visual defects were found
+        module_certification_level: 'Premium', 'Standard', 'Economy'
+        manufacturer_tier: 1 (Tier 1), 2, or 3
+        module_age_years: Age of module technology
+
+    Returns:
+        Dictionary with module quality risk assessment
+    """
+    risk_factors = []
+
+    # NH3 testing risk (most significant for ammonia-prone environments)
+    if not has_nh3_testing:
+        nh3_risk = 0.5
+        risk_factors.append("No NH3 corrosion testing performed (IEC 62716)")
+    elif nh3_test_passed is False:
+        nh3_risk = 0.8
+        risk_factors.append("Failed NH3 corrosion testing - high degradation risk")
+    elif nh3_test_passed is True:
+        nh3_risk = 0.05
+        # Passed test - low risk
+    else:
+        nh3_risk = 0.3
+        risk_factors.append("NH3 testing incomplete")
+
+    # Power degradation risk (from NH3 testing results)
+    if power_degradation_percent is not None:
+        if power_degradation_percent > 5.0:
+            degradation_risk = 0.7
+            risk_factors.append(f"High power degradation detected: {power_degradation_percent:.1f}%")
+        elif power_degradation_percent > 3.0:
+            degradation_risk = 0.4
+            risk_factors.append(f"Moderate power degradation: {power_degradation_percent:.1f}%")
+        elif power_degradation_percent > 1.0:
+            degradation_risk = 0.2
+        else:
+            degradation_risk = 0.05
+    else:
+        degradation_risk = 0.3
+        risk_factors.append("No degradation data available")
+
+    # Visual defects risk
+    if visual_defects_detected:
+        visual_risk = 0.6
+        risk_factors.append("Critical visual defects detected (corrosion, delamination, etc.)")
+    else:
+        visual_risk = 0.1
+
+    # Certification level risk
+    cert_risks = {
+        'Premium': 0.05,
+        'Standard': 0.15,
+        'Economy': 0.35
+    }
+    cert_risk = cert_risks.get(module_certification_level, 0.2)
+    if module_certification_level == 'Economy':
+        risk_factors.append("Economy-grade module certification")
+
+    # Manufacturer tier risk
+    if manufacturer_tier == 1:
+        mfr_risk = 0.05
+    elif manufacturer_tier == 2:
+        mfr_risk = 0.2
+    else:
+        mfr_risk = 0.4
+        risk_factors.append("Tier 3 manufacturer - higher quality variability")
+
+    # Module technology age risk
+    age_risk = min(0.4, module_age_years * 0.04)
+    if module_age_years > 8:
+        risk_factors.append(f"Older module technology ({module_age_years} years)")
+
+    # Calculate overall module quality risk
+    module_quality_risk_score = (
+        nh3_risk * 0.30 +           # NH3 testing is critical for corrosion resistance
+        degradation_risk * 0.25 +   # Degradation performance
+        visual_risk * 0.15 +        # Visual defects
+        cert_risk * 0.15 +          # Certification level
+        mfr_risk * 0.10 +           # Manufacturer quality
+        age_risk * 0.05             # Technology age
+    )
+
+    risk_level = "Low" if module_quality_risk_score < 0.25 else \
+                 "Moderate" if module_quality_risk_score < 0.50 else "High"
+
+    mitigation_recommendations = []
+
+    if not has_nh3_testing or nh3_test_passed is None:
+        mitigation_recommendations.append(
+            "Conduct IEC 62716 NH3 corrosion testing via AMMON-001 protocol"
+        )
+
+    if nh3_test_passed is False or (power_degradation_percent and power_degradation_percent > 3.0):
+        mitigation_recommendations.append(
+            "Consider alternative module selection with proven NH3 resistance"
+        )
+        mitigation_recommendations.append(
+            "Implement enhanced monitoring for early degradation detection"
+        )
+
+    if visual_defects_detected:
+        mitigation_recommendations.append(
+            "Conduct thorough pre-installation inspection"
+        )
+        mitigation_recommendations.append(
+            "Negotiate enhanced warranty terms with supplier"
+        )
+
+    if manufacturer_tier > 1:
+        mitigation_recommendations.append(
+            "Request additional quality certifications and test reports"
+        )
+
+    mitigation_recommendations.append(
+        "Implement regular visual inspections during O&M phase"
+    )
+
+    return {
+        'risk_score': module_quality_risk_score,
+        'risk_level': risk_level,
+        'risk_factors': risk_factors,
+        'mitigation_recommendations': mitigation_recommendations,
+        'nh3_testing_status': 'passed' if nh3_test_passed is True else
+                             'failed' if nh3_test_passed is False else
+                             'not_tested' if not has_nh3_testing else 'pending'
     }

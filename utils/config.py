@@ -49,3 +49,77 @@ AI_INSIGHT_CATEGORIES = [
     'Cost Reduction',
     'Regulatory Compliance'
 ]
+
+# IEC 62716 NH3 Exposure Testing Constants
+IEC_62716_STANDARD_VERSION = 'IEC 62716:2013'
+
+# NH3 Exposure Test Parameters (per IEC 62716)
+NH3_TEST_PARAMS = {
+    'standard_concentration_ppm': 500,  # 500 ppm NH3
+    'min_concentration_ppm': 450,
+    'max_concentration_ppm': 550,
+    'test_temperature_c': 50,  # 50°C ± 2°C
+    'temperature_tolerance_c': 2,
+    'relative_humidity_percent': 85,  # 85% ± 5%
+    'humidity_tolerance_percent': 5,
+    'total_exposure_hours': 768,  # 32 days = 768 hours
+    'cycle_duration_hours': 24,  # 24-hour cycles
+    'chamber_pressure_kpa': 101.325,  # Standard atmospheric pressure
+    'stabilization_hours': 2  # Stabilization period before measurement
+}
+
+# Pass/Fail Criteria (IEC 62716)
+NH3_PASS_FAIL_CRITERIA = {
+    'max_power_degradation_percent': 5.0,  # Maximum 5% power degradation
+    'max_voc_degradation_percent': 5.0,
+    'max_isc_degradation_percent': 5.0,
+    'max_fill_factor_degradation_percent': 5.0,
+    'visual_defects_fail': [
+        'corrosion',
+        'delamination',
+        'cell_cracks',
+        'junction_box_failure',
+        'frame_degradation'
+    ]
+}
+
+# Module Technology Types
+MODULE_TECHNOLOGY_TYPES = [
+    'Mono-crystalline Silicon',
+    'Multi-crystalline Silicon',
+    'Thin Film CdTe',
+    'Thin Film CIGS',
+    'Thin Film a-Si',
+    'HIT/HJT',
+    'PERC',
+    'Bifacial'
+]
+
+# Measurement Types
+MEASUREMENT_TYPES = [
+    'initial',
+    'during_exposure',
+    'post_exposure',
+    'final_certification'
+]
+
+# Test Status Values
+TEST_STATUS = {
+    'not_started': 'Not Started',
+    'in_progress': 'In Progress',
+    'paused': 'Paused',
+    'completed': 'Completed',
+    'failed': 'Failed',
+    'aborted': 'Aborted'
+}
+
+# QA Log Types
+QA_LOG_TYPES = [
+    'data_entry',
+    'data_validation',
+    'calibration',
+    'equipment_check',
+    'anomaly_detected',
+    'corrective_action',
+    'audit'
+]

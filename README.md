@@ -14,6 +14,7 @@ A comprehensive, standalone Streamlit application for analyzing and modeling Sol
 6. **⚠️ Risk Assessment** - Comprehensive risk analysis across all project dimensions
 7. **📄 Report Generation** - Professional HTML/PDF reports with all findings
 8. **🤖 AI Insights** - Data-driven recommendations for project optimization
+9. **🧪 Module Testing (AMMON-001)** - NH₃ exposure testing per IEC 62716 standards
 
 ### Key Capabilities
 
@@ -39,14 +40,24 @@ solar-ppa-financial-platform/
 │   ├── 6_Risk_Assessment.py
 │   ├── 7_Report_Generation.py
 │   └── 8_AI_Insights.py
-└── utils/                          # Utility modules
-    ├── __init__.py
-    ├── config.py                   # Configuration constants
-    ├── solar_calculations.py       # Solar energy calculations
-    ├── financial_calculations.py   # Financial modeling
-    ├── weather_data.py            # Weather data generation
-    ├── risk_assessment.py         # Risk analysis
-    └── report_generator.py        # Report generation
+├── utils/                          # Utility modules
+│   ├── __init__.py
+│   ├── config.py                   # Configuration constants
+│   ├── solar_calculations.py       # Solar energy calculations
+│   ├── financial_calculations.py   # Financial modeling
+│   ├── weather_data.py            # Weather data generation
+│   ├── risk_assessment.py         # Risk analysis
+│   ├── report_generator.py        # Report generation
+│   ├── database_manager.py        # NH3 test database
+│   └── iec_62716_testing.py       # NH3 testing calculations
+├── tests/                          # Unit tests
+│   ├── test_iec_62716.py
+│   ├── test_database_manager.py
+│   └── test_module_quality_risk.py
+├── data/                           # Data storage
+│   └── nh3_tests.db               # NH3 test database
+└── docs/                           # Documentation
+    └── AMMON-001_NH3_Testing_Guide.md
 ```
 
 ## 🛠️ Installation
@@ -151,6 +162,16 @@ The app is configured with:
    - Prioritized action items
    - Implementation roadmap
 
+9. **Module Quality Testing (AMMON-001)**
+   - Create NH₃ exposure test sessions
+   - Track module samples through testing
+   - Record exposure cycles and measurements
+   - Analyze degradation trends
+   - Generate IEC 62716 compliance reports
+   - Integrate with risk assessment
+
+   See [AMMON-001 NH3 Testing Guide](docs/AMMON-001_NH3_Testing_Guide.md) for detailed documentation.
+
 ## 🧮 Calculation Methodology
 
 ### Solar Calculations
@@ -173,6 +194,15 @@ The app is configured with:
 - Monte Carlo simulation (1,000 runs)
 - Risk-weighted analysis
 - Mitigation recommendations
+- Module quality risk based on NH₃ testing
+
+### NH₃ Exposure Testing (IEC 62716)
+- Exposure cycle tracking (500 ppm NH₃, 50°C, 85% RH)
+- Automated degradation calculations (Voc, Isc, Pmax, FF)
+- Pass/fail criteria validation (≤5% power degradation)
+- Trend analysis and anomaly detection
+- Compliance reporting and certification
+- QA audit trail
 
 ## 📈 Key Metrics
 
@@ -237,13 +267,34 @@ Modify CSS in individual page files or `app.py`
 
 ## 📝 Development
 
+### Running Tests
+
+The platform includes comprehensive unit tests for the NH₃ testing system:
+
+```bash
+# Run all tests
+python -m unittest discover tests -v
+
+# Run specific test modules
+python -m unittest tests.test_iec_62716 -v
+python -m unittest tests.test_database_manager -v
+python -m unittest tests.test_module_quality_risk -v
+```
+
+Test coverage:
+- 21 tests for IEC 62716 calculations
+- 11 tests for database operations
+- 11 tests for risk assessment
+- Total: 43 unit tests
+
 ### Adding New Features
 
 1. Create new utility function in appropriate `utils/` file
 2. Import in page file
 3. Add UI components in page
 4. Store results in `st.session_state`
-5. Update README
+5. Add unit tests in `tests/`
+6. Update README
 
 ### Code Style
 
@@ -251,6 +302,7 @@ Modify CSS in individual page files or `app.py`
 - Use type hints where applicable
 - Add docstrings to functions
 - Keep functions focused and modular
+- Maintain test coverage
 
 ## 🤝 Contributing
 
@@ -285,6 +337,12 @@ For issues, questions, or contributions:
 
 ## 🎯 Roadmap
 
+Completed:
+- [x] NH₃ exposure testing (IEC 62716 AMMON-001)
+- [x] Module quality risk assessment
+- [x] Comprehensive unit tests
+- [x] Database persistence for test data
+
 Future enhancements:
 - [ ] Integration with weather APIs (NREL, NASA POWER)
 - [ ] Battery storage analysis
@@ -293,6 +351,8 @@ Future enhancements:
 - [ ] Real-time monitoring integration
 - [ ] Enhanced PDF generation
 - [ ] Mobile-responsive design improvements
+- [ ] Additional IEC testing protocols (salt mist, damp heat, etc.)
+- [ ] Module certification management system
 
 ---
 
