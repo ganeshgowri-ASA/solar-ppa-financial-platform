@@ -12,6 +12,16 @@ from utils import financial_calculations
 
 st.set_page_config(page_title="Financial Modeling", page_icon="💰", layout="wide")
 
+# Initialize session state if not already done
+if 'project_data' not in st.session_state:
+    st.session_state.project_data = {}
+if 'site_survey' not in st.session_state:
+    st.session_state.site_survey = {}
+if 'solar_potential' not in st.session_state:
+    st.session_state.solar_potential = {}
+if 'financial_model' not in st.session_state:
+    st.session_state.financial_model = {}
+
 # Custom CSS
 st.markdown("""
 <style>
