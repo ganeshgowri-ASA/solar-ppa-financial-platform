@@ -171,6 +171,15 @@ if 'financial_model' not in st.session_state:
 if 'risk_assessment' not in st.session_state:
     st.session_state.risk_assessment = {}
 
+if 'diel_001_results' not in st.session_state:
+    st.session_state.diel_001_results = {}
+
+if 'diel_001_setup' not in st.session_state:
+    st.session_state.diel_001_setup = {}
+
+if 'diel_001_completed' not in st.session_state:
+    st.session_state.diel_001_completed = False
+
 # Main header
 st.markdown("""
 <div class="main-header">
@@ -195,17 +204,18 @@ with col1:
     1. **Site Survey** - Capture detailed site information and specifications
     2. **Shadow Analysis** - Evaluate shading impacts and optimal panel placement
     3. **Weather Integration** - Access location-specific weather data and solar radiation
-    4. **Risk Assessment** - Comprehensive risk analysis across all project dimensions
-    5. **Solar Potential** - Calculate energy production estimates and system sizing
-    6. **Financial Modeling** - Detailed financial projections and ROI analysis
+    4. **Solar Potential** - Calculate energy production estimates and system sizing
+    5. **Financial Modeling** - Detailed financial projections and ROI analysis
+    6. **Risk Assessment** - Comprehensive risk analysis across all project dimensions
     7. **Report Generation** - Professional PDF reports with all findings
     8. **AI Insights** - Data-driven recommendations for project optimization
+    9. **DIEL-001 Withstand Test** - IEC 61215 MQT02 dielectric testing and quality assurance
     """)
 
 with col2:
     st.markdown("""
     <div class="stat-box">
-        <p class="stat-number">8</p>
+        <p class="stat-number">9</p>
         <p class="stat-label">Analysis Modules</p>
     </div>
     """, unsafe_allow_html=True)

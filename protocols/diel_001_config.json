@@ -1,0 +1,217 @@
+{
+  "protocol_info": {
+    "id": "DIEL-001",
+    "name": "Dielectric Withstand Test",
+    "standard": "IEC 61215 MQT02",
+    "version": "1.0.0",
+    "description": "Dielectric withstand test to verify PV module insulation integrity under high voltage stress",
+    "purpose": "Ensures that PV modules can withstand specified voltage without breakdown or excessive leakage current"
+  },
+  "test_parameters": {
+    "voltage": {
+      "calculation_method": "formula",
+      "formula": "1000 + (2 × system_voltage)",
+      "formula_description": "Test voltage = 1000V + 2× maximum system voltage",
+      "min_voltage": 1000,
+      "max_voltage": 5000,
+      "unit": "V",
+      "tolerance": 50,
+      "ramp_rate": 500,
+      "ramp_rate_unit": "V/s"
+    },
+    "duration": {
+      "value": 60,
+      "unit": "seconds",
+      "min_duration": 60,
+      "max_duration": 120
+    },
+    "frequency": {
+      "value": 60,
+      "unit": "Hz",
+      "options": [50, 60],
+      "type": "AC"
+    },
+    "leakage_current": {
+      "max_allowed": 50,
+      "unit": "μA",
+      "measurement_interval": 1,
+      "measurement_interval_unit": "seconds"
+    }
+  },
+  "environmental_conditions": {
+    "temperature": {
+      "min": 20,
+      "max": 25,
+      "unit": "°C",
+      "tolerance": 2
+    },
+    "humidity": {
+      "min": 45,
+      "max": 75,
+      "unit": "%RH",
+      "tolerance": 5
+    },
+    "atmospheric_pressure": {
+      "min": 86,
+      "max": 106,
+      "unit": "kPa",
+      "nominal": 101.325
+    }
+  },
+  "test_sequence": {
+    "steps": [
+      {
+        "step": 1,
+        "name": "Pre-test Inspection",
+        "description": "Visual inspection of module for damage or contamination",
+        "duration": 300,
+        "duration_unit": "seconds",
+        "checks": [
+          "No visible cracks or damage",
+          "Clean and dry surfaces",
+          "Proper grounding connections",
+          "Correct test setup"
+        ]
+      },
+      {
+        "step": 2,
+        "name": "Environmental Stabilization",
+        "description": "Allow module to stabilize at test conditions",
+        "duration": 1800,
+        "duration_unit": "seconds",
+        "target_conditions": "Within specified temperature and humidity ranges"
+      },
+      {
+        "step": 3,
+        "name": "Voltage Ramp-Up",
+        "description": "Gradually increase voltage to test level",
+        "max_duration": 10,
+        "duration_unit": "seconds",
+        "monitoring": "Continuous leakage current monitoring"
+      },
+      {
+        "step": 4,
+        "name": "Voltage Hold",
+        "description": "Maintain test voltage for specified duration",
+        "duration": 60,
+        "duration_unit": "seconds",
+        "monitoring": "Continuous voltage and leakage current monitoring"
+      },
+      {
+        "step": 5,
+        "name": "Voltage Ramp-Down",
+        "description": "Gradually decrease voltage to zero",
+        "max_duration": 10,
+        "duration_unit": "seconds",
+        "monitoring": "Continuous monitoring during ramp-down"
+      },
+      {
+        "step": 6,
+        "name": "Post-test Inspection",
+        "description": "Visual inspection and electrical verification",
+        "duration": 300,
+        "duration_unit": "seconds",
+        "checks": [
+          "No visible arcing or damage",
+          "No odor of burning",
+          "Module electrical parameters within spec",
+          "Insulation resistance verification"
+        ]
+      }
+    ]
+  },
+  "pass_fail_criteria": {
+    "pass_conditions": [
+      "No dielectric breakdown during test",
+      "Leakage current below maximum threshold throughout test",
+      "No visible arcing or flashover",
+      "Module electrical parameters within specification after test",
+      "Insulation resistance meets minimum requirements"
+    ],
+    "fail_conditions": [
+      "Dielectric breakdown occurs",
+      "Leakage current exceeds maximum threshold",
+      "Visible arcing or flashover",
+      "Module damage observed",
+      "Post-test insulation resistance below minimum"
+    ],
+    "thresholds": {
+      "max_leakage_current": 50,
+      "max_leakage_current_unit": "μA",
+      "min_insulation_resistance": 400,
+      "min_insulation_resistance_unit": "MΩ"
+    }
+  },
+  "safety_requirements": {
+    "personnel": [
+      "Qualified electrical personnel only",
+      "High voltage safety training required",
+      "PPE: Insulated gloves, safety glasses, non-conductive footwear"
+    ],
+    "equipment": [
+      "Calibrated high voltage test equipment",
+      "Ground fault protection",
+      "Emergency shutdown capability",
+      "Proper grounding of test setup"
+    ],
+    "area": [
+      "Restricted access during test",
+      "High voltage warning signs",
+      "Adequate clearances maintained",
+      "Fire extinguisher accessible"
+    ]
+  },
+  "traceability": {
+    "required_documentation": [
+      "Test date and time",
+      "Module identification (serial number, model)",
+      "Test equipment calibration records",
+      "Environmental conditions",
+      "Test voltage and duration",
+      "Leakage current measurements",
+      "Test operator identification",
+      "Test result (PASS/FAIL)",
+      "Post-test inspection results"
+    ],
+    "record_retention": "25 years (module lifetime)",
+    "data_logging": {
+      "voltage_sampling_rate": 1,
+      "current_sampling_rate": 1,
+      "sampling_rate_unit": "Hz",
+      "data_storage_format": "CSV, JSON"
+    }
+  },
+  "quality_assurance": {
+    "equipment_calibration": {
+      "frequency": "Annual",
+      "standards": "NIST traceable",
+      "tolerance": "±2% of reading"
+    },
+    "test_repeatability": {
+      "required": true,
+      "minimum_tests": 3,
+      "variance_threshold": "5%"
+    },
+    "audit_trail": {
+      "enabled": true,
+      "includes": [
+        "Test parameters",
+        "Operator actions",
+        "System events",
+        "Data modifications"
+      ]
+    }
+  },
+  "references": {
+    "standards": [
+      "IEC 61215-1:2021 - Terrestrial photovoltaic (PV) modules - Design qualification and type approval - Part 1: Test requirements",
+      "IEC 61215-2:2021 - Part 2: Test procedures",
+      "IEC 60664-1 - Insulation coordination for equipment within low-voltage systems"
+    ],
+    "related_tests": [
+      "MQT01: Visual Inspection",
+      "MQT03: Wet Leakage Current Test",
+      "MQT15: Insulation Test"
+    ]
+  }
+}
