@@ -9,6 +9,9 @@ plotly>=5.17.0
 # Date/time utilities
 python-dateutil>=2.8.2
 
+# Testing
+pytest>=7.4.0
+
 # Optional: For PDF generation (requires system dependencies)
 # weasyprint>=59.0
 # Note: PDF generation in the app uses HTML export by default
