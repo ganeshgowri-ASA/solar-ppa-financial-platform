@@ -107,6 +107,114 @@ if st.session_state.shadow_analysis['obstacles']:
 
         st.markdown("---")
 
+    # Sun Path Diagram (3D)
+    st.markdown("### ☀️ 3D Sun Path Diagram")
+
+    st.markdown("""
+    Three-dimensional visualization of the sun's trajectory throughout the year.
+    Essential for understanding solar access and shadow patterns.
+    """)
+
+    # Generate sun path data
+    declinations = []  # Sun declination for each month
+    for month in range(1, 13):
+        day_of_year = (month - 1) * 30 + 15
+        # Simplified declination formula
+        declination = 23.45 * np.sin(np.radians((360/365) * (day_of_year - 81)))
+        declinations.append(declination)
+
+    fig_sunpath = go.Figure()
+
+    # Generate sun paths for representative days
+    representative_days = [
+        (1, 15, 'Winter Solstice (Dec 21)', '#3498DB'),
+        (3, 21, 'Spring Equinox (Mar 21)', '#2ECC71'),
+        (6, 21, 'Summer Solstice (Jun 21)', '#FF6B35'),
+        (9, 23, 'Fall Equinox (Sep 23)', '#F39C12')
+    ]
+
+    for month, day, label, color in representative_days:
+        day_of_year = (month - 1) * 30 + day
+
+        # Calculate sun position throughout the day
+        hours = np.linspace(5, 19, 50)
+        altitudes = []
+        azimuths = []
+
+        for hour in hours:
+            altitude, azimuth = solar_calculations.calculate_solar_angles(latitude, day_of_year, hour)
+            if altitude > 0:
+                altitudes.append(altitude)
+                azimuths.append(azimuth)
+            else:
+                altitudes.append(None)
+                azimuths.append(None)
+
+        # Convert to 3D coordinates
+        x = []
+        y = []
+        z = []
+
+        for alt, az in zip(altitudes, azimuths):
+            if alt is not None:
+                # Convert spherical to Cartesian
+                r = 90 - alt  # Distance from zenith
+                theta = np.radians(az - 180)  # Azimuth in radians
+
+                x.append(r * np.cos(theta))
+                y.append(r * np.sin(theta))
+                z.append(alt)
+
+        fig_sunpath.add_trace(go.Scatter3d(
+            x=x, y=y, z=z,
+            mode='lines+markers',
+            name=label,
+            line=dict(color=color, width=4),
+            marker=dict(size=3, color=color)
+        ))
+
+    # Add obstacles to sun path diagram
+    for obstacle in st.session_state.shadow_analysis['obstacles']:
+        # Calculate elevation angle
+        elevation_angle = np.degrees(np.arctan(obstacle['height'] / obstacle['distance']))
+
+        # Convert to 3D coordinates
+        r = 90 - elevation_angle
+        theta = np.radians(obstacle['azimuth'] - 180)
+
+        x_obs = r * np.cos(theta)
+        y_obs = r * np.sin(theta)
+        z_obs = elevation_angle
+
+        fig_sunpath.add_trace(go.Scatter3d(
+            x=[x_obs], y=[y_obs], z=[z_obs],
+            mode='markers+text',
+            name=obstacle['name'],
+            marker=dict(size=10, color='red', symbol='diamond'),
+            text=[obstacle['name']],
+            textposition='top center'
+        ))
+
+    fig_sunpath.update_layout(
+        title="3D Sun Path with Obstacles",
+        scene=dict(
+            xaxis_title="East-West",
+            yaxis_title="North-South",
+            zaxis_title="Altitude (degrees)",
+            camera=dict(
+                eye=dict(x=1.5, y=1.5, z=1.2)
+            )
+        ),
+        height=600,
+        showlegend=True
+    )
+
+    st.plotly_chart(fig_sunpath, use_container_width=True)
+
+    st.info("💡 **How to read**: The colored lines show the sun's path on key dates. Red markers show obstacle positions. If obstacles intersect sun paths, shading will occur.")
+
+    st.markdown("---")
+
     # Visualize obstacles
     st.markdown("### 🎯 Obstacle Visualization")
 
@@ -195,6 +303,53 @@ if st.session_state.shadow_analysis['obstacles']:
     )
 
     st.plotly_chart(fig_monthly, use_container_width=True)
+
+    # Shading Loss Heatmap (Month vs Hour)
+    st.markdown("### 🔥 Shading Loss Heatmap (Month × Hour)")
+
+    # Create detailed heatmap
+    shadow_matrix = np.zeros((12, 13))  # 12 months x 13 hours (6 AM to 6 PM)
+
+    for month_idx in range(12):
+        day_of_year = month_idx * 30 + 15  # Mid-month day
+        for hour_idx, hour in enumerate(range(6, 19)):
+            altitude, azimuth = solar_calculations.calculate_solar_angles(latitude, day_of_year, hour)
+            if altitude > 0:
+                shadow_loss = solar_calculations.calculate_shadow_loss(
+                    st.session_state.shadow_analysis['obstacles'],
+                    (altitude, azimuth)
+                )
+                shadow_matrix[month_idx, hour_idx] = shadow_loss * 100
+            else:
+                shadow_matrix[month_idx, hour_idx] = 0
+
+    months_labels = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+    hours_labels = [f'{h}:00' for h in range(6, 19)]
+
+    fig_heatmap = go.Figure(data=go.Heatmap(
+        z=shadow_matrix,
+        x=hours_labels,
+        y=months_labels,
+        colorscale='Reds',
+        text=shadow_matrix,
+        texttemplate='%{text:.1f}%',
+        textfont={"size": 10},
+        colorbar=dict(title="Shadow Loss (%)"),
+        hovertemplate='Month: %{y}<br>Hour: %{x}<br>Shadow Loss: %{z:.1f}%<extra></extra>'
+    ))
+
+    fig_heatmap.update_layout(
+        title="Shadow Loss Pattern Throughout the Year",
+        xaxis_title="Hour of Day",
+        yaxis_title="Month",
+        height=500
+    )
+
+    st.plotly_chart(fig_heatmap, use_container_width=True)
+
+    st.info("💡 **Interpretation**: Darker red areas indicate higher shading losses. Look for patterns indicating specific times of day or seasons with significant shading.")
+
+    st.markdown("---")
 
     # Calculate annual impact
     avg_annual_shadow_loss = np.mean(monthly_shadow_loss)

@@ -5,6 +5,8 @@ Capture detailed site information and specifications
 
 import streamlit as st
 from datetime import datetime
+import folium
+from streamlit_folium import st_folium
 
 st.set_page_config(page_title="Site Survey", page_icon="📍", layout="wide")
 
@@ -80,6 +82,59 @@ with col2:
             st.session_state.site_survey.get('project_type', 'Commercial')
         )
     )
+
+st.markdown("---")
+
+# Interactive Map
+st.markdown("## 🗺️ Site Location Map")
+
+# Create interactive map with project location
+m = folium.Map(
+    location=[latitude, longitude],
+    zoom_start=15,
+    tiles='OpenStreetMap'
+)
+
+# Add satellite layer option
+folium.TileLayer(
+    tiles='https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+    attr='Esri',
+    name='Satellite',
+    overlay=False
+).add_to(m)
+
+# Add topographic layer option
+folium.TileLayer(
+    tiles='https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}',
+    attr='Esri',
+    name='Topographic',
+    overlay=False
+).add_to(m)
+
+# Add project location marker
+folium.Marker(
+    [latitude, longitude],
+    popup=f"<b>{location if location else 'Project Location'}</b><br>Lat: {latitude:.4f}<br>Lon: {longitude:.4f}",
+    tooltip="Project Site",
+    icon=folium.Icon(color='red', icon='info-sign')
+).add_to(m)
+
+# Add circle to show approximate project boundary (100m radius)
+folium.Circle(
+    [latitude, longitude],
+    radius=100,
+    color='red',
+    fill=True,
+    fillColor='red',
+    fillOpacity=0.2,
+    popup='Approximate project boundary'
+).add_to(m)
+
+# Add layer control
+folium.LayerControl().add_to(m)
+
+# Display map
+st_folium(m, width=None, height=400)
 
 st.markdown("---")
 

@@ -162,6 +162,98 @@ if 'monthly' in st.session_state.weather_data:
 
     st.plotly_chart(fig_temp, use_container_width=True)
 
+    # Climate data visualization - Wind rose and additional charts
+    st.markdown("### 🌬️ Additional Climate Patterns")
+
+    col1, col2 = st.columns(2)
+
+    with col1:
+        # Precipitation pattern
+        st.markdown("**Monthly Precipitation Pattern**")
+
+        fig_precip = go.Figure()
+
+        fig_precip.add_trace(go.Bar(
+            x=months,
+            y=weather_df['Precipitation (mm)'],
+            marker_color='#3498DB',
+            name='Precipitation'
+        ))
+
+        fig_precip.update_layout(
+            xaxis_title="Month",
+            yaxis_title="Precipitation (mm)",
+            height=350,
+            showlegend=False
+        )
+
+        st.plotly_chart(fig_precip, use_container_width=True)
+
+    with col2:
+        # Peak sun hours comparison
+        st.markdown("**Peak Sun Hours vs Solar Radiation**")
+
+        fig_comparison = go.Figure()
+
+        fig_comparison.add_trace(go.Scatter(
+            x=weather_df['Solar Radiation (kWh/m²/day)'],
+            y=weather_df['Peak Sun Hours'],
+            mode='markers+text',
+            text=months,
+            textposition='top center',
+            marker=dict(size=12, color='#FF6B35'),
+            name='Months'
+        ))
+
+        fig_comparison.update_layout(
+            xaxis_title="Solar Radiation (kWh/m²/day)",
+            yaxis_title="Peak Sun Hours",
+            height=350,
+            showlegend=False
+        )
+
+        st.plotly_chart(fig_comparison, use_container_width=True)
+
+    # Annual climate summary polar chart
+    st.markdown("### 📊 Annual Climate Summary (Polar View)")
+
+    fig_polar = go.Figure()
+
+    # Solar radiation on polar chart
+    fig_polar.add_trace(go.Scatterpolar(
+        r=weather_df['Solar Radiation (kWh/m²/day)'],
+        theta=months,
+        fill='toself',
+        name='Solar Radiation',
+        line=dict(color='#FF6B35', width=2),
+        fillcolor='rgba(255, 107, 53, 0.3)'
+    ))
+
+    # Normalize temperature to similar scale for comparison
+    temp_normalized = (weather_df['Avg Temperature (°C)'] / weather_df['Avg Temperature (°C)'].max()) * weather_df['Solar Radiation (kWh/m²/day)'].max()
+
+    fig_polar.add_trace(go.Scatterpolar(
+        r=temp_normalized,
+        theta=months,
+        fill='toself',
+        name='Temperature (normalized)',
+        line=dict(color='#E74C3C', width=2),
+        fillcolor='rgba(231, 76, 60, 0.2)'
+    ))
+
+    fig_polar.update_layout(
+        polar=dict(
+            radialaxis=dict(visible=True, range=[0, weather_df['Solar Radiation (kWh/m²/day)'].max() * 1.1])
+        ),
+        showlegend=True,
+        height=500,
+        title="Annual Solar Radiation and Temperature Patterns"
+    )
+
+    st.plotly_chart(fig_polar, use_container_width=True)
+
+    st.markdown("---")
+
     # Annual summary
     st.markdown("### 📈 Annual Summary")
 
@@ -282,7 +374,8 @@ if weather_risk['hail_risk'] in ["Moderate", "High"]:
 if weather_risk['wind_risk'] == "High":
     recommendations.append(f"Design for wind speeds up to {weather_risk['design_wind_speed_mph']} mph")
 
-if annual_temp if 'monthly' in st.session_state.weather_data else 25 > 30:
+temp_to_check = annual_temp if 'monthly' in st.session_state.weather_data else 25
+if temp_to_check > 30:
     recommendations.append("High temperatures expected - account for temperature coefficient losses")
 
 if recommendations:
