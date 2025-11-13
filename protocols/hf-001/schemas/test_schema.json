@@ -1,0 +1,256 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "HF-001 Humidity Freeze Test Protocol Schema",
+  "description": "IEC 61215 MQT12 - Humidity-Freeze Test Protocol for PV Modules",
+  "type": "object",
+  "required": [
+    "test_id",
+    "module_info",
+    "test_parameters",
+    "cycles",
+    "timestamp"
+  ],
+  "properties": {
+    "test_id": {
+      "type": "string",
+      "description": "Unique identifier for the test",
+      "pattern": "^HF001-[0-9]{8}-[0-9]{6}$"
+    },
+    "module_info": {
+      "type": "object",
+      "required": ["serial_number", "manufacturer", "model", "rated_power"],
+      "properties": {
+        "serial_number": {
+          "type": "string",
+          "description": "Module serial number"
+        },
+        "manufacturer": {
+          "type": "string",
+          "description": "Module manufacturer name"
+        },
+        "model": {
+          "type": "string",
+          "description": "Module model number"
+        },
+        "rated_power": {
+          "type": "number",
+          "description": "Rated power in watts",
+          "minimum": 0
+        },
+        "technology": {
+          "type": "string",
+          "enum": ["mono-si", "poly-si", "cdte", "cigs", "a-si", "perovskite"],
+          "description": "PV technology type"
+        },
+        "dimensions": {
+          "type": "object",
+          "properties": {
+            "length_mm": {"type": "number", "minimum": 0},
+            "width_mm": {"type": "number", "minimum": 0},
+            "thickness_mm": {"type": "number", "minimum": 0}
+          }
+        }
+      }
+    },
+    "test_parameters": {
+      "type": "object",
+      "required": ["num_cycles", "temp_min", "temp_max", "humidity_max"],
+      "properties": {
+        "num_cycles": {
+          "type": "integer",
+          "description": "Number of humidity-freeze cycles (IEC 61215: 10 cycles)",
+          "minimum": 1,
+          "default": 10
+        },
+        "temp_min": {
+          "type": "number",
+          "description": "Minimum temperature in Celsius",
+          "default": -40
+        },
+        "temp_max": {
+          "type": "number",
+          "description": "Maximum temperature in Celsius",
+          "default": 85
+        },
+        "humidity_max": {
+          "type": "number",
+          "description": "Maximum relative humidity percentage",
+          "minimum": 0,
+          "maximum": 100,
+          "default": 85
+        },
+        "dwell_time_minutes": {
+          "type": "integer",
+          "description": "Dwell time at each temperature step",
+          "minimum": 0,
+          "default": 60
+        },
+        "ramp_rate_c_per_min": {
+          "type": "number",
+          "description": "Temperature ramp rate in °C/min",
+          "minimum": 0,
+          "default": 10
+        }
+      }
+    },
+    "cycles": {
+      "type": "array",
+      "description": "Array of test cycle data",
+      "items": {
+        "type": "object",
+        "required": ["cycle_number", "start_time", "end_time", "measurements"],
+        "properties": {
+          "cycle_number": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "start_time": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "end_time": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "measurements": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["timestamp", "temperature", "humidity"],
+              "properties": {
+                "timestamp": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "temperature": {
+                  "type": "number",
+                  "description": "Temperature in Celsius"
+                },
+                "humidity": {
+                  "type": "number",
+                  "description": "Relative humidity percentage",
+                  "minimum": 0,
+                  "maximum": 100
+                },
+                "chamber_pressure": {
+                  "type": "number",
+                  "description": "Chamber pressure in Pa"
+                }
+              }
+            }
+          },
+          "status": {
+            "type": "string",
+            "enum": ["completed", "in_progress", "failed", "aborted"],
+            "default": "in_progress"
+          },
+          "notes": {
+            "type": "string",
+            "description": "Cycle-specific notes or observations"
+          }
+        }
+      }
+    },
+    "pre_test_inspection": {
+      "type": "object",
+      "properties": {
+        "visual_inspection": {
+          "type": "object",
+          "properties": {
+            "passed": {"type": "boolean"},
+            "defects": {"type": "array", "items": {"type": "string"}},
+            "images": {"type": "array", "items": {"type": "string"}}
+          }
+        },
+        "electrical_parameters": {
+          "type": "object",
+          "properties": {
+            "voc": {"type": "number", "description": "Open-circuit voltage (V)"},
+            "isc": {"type": "number", "description": "Short-circuit current (A)"},
+            "vmp": {"type": "number", "description": "Voltage at max power (V)"},
+            "imp": {"type": "number", "description": "Current at max power (A)"},
+            "pmax": {"type": "number", "description": "Maximum power (W)"},
+            "fill_factor": {"type": "number", "minimum": 0, "maximum": 1}
+          }
+        },
+        "insulation_resistance": {
+          "type": "number",
+          "description": "Insulation resistance in Ohms",
+          "minimum": 0
+        }
+      }
+    },
+    "post_test_inspection": {
+      "type": "object",
+      "properties": {
+        "visual_inspection": {
+          "type": "object",
+          "properties": {
+            "passed": {"type": "boolean"},
+            "defects": {"type": "array", "items": {"type": "string"}},
+            "images": {"type": "array", "items": {"type": "string"}}
+          }
+        },
+        "electrical_parameters": {
+          "type": "object",
+          "properties": {
+            "voc": {"type": "number"},
+            "isc": {"type": "number"},
+            "vmp": {"type": "number"},
+            "imp": {"type": "number"},
+            "pmax": {"type": "number"},
+            "fill_factor": {"type": "number", "minimum": 0, "maximum": 1}
+          }
+        },
+        "insulation_resistance": {
+          "type": "number",
+          "minimum": 0
+        },
+        "degradation_percent": {
+          "type": "number",
+          "description": "Power degradation percentage"
+        }
+      }
+    },
+    "test_result": {
+      "type": "object",
+      "required": ["status", "pass_fail"],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": ["completed", "in_progress", "failed", "aborted"]
+        },
+        "pass_fail": {
+          "type": "string",
+          "enum": ["pass", "fail", "conditional", "pending"],
+          "description": "Pass/Fail per IEC 61215 criteria: Max 5% power degradation"
+        },
+        "completion_date": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "operator": {
+          "type": "string",
+          "description": "Test operator name"
+        },
+        "reviewer": {
+          "type": "string",
+          "description": "QA reviewer name"
+        },
+        "comments": {
+          "type": "string"
+        }
+      }
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Test creation timestamp"
+    },
+    "version": {
+      "type": "string",
+      "description": "Protocol version",
+      "default": "1.0.0"
+    }
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "HF-001 Cycle Profile Schema",
+  "description": "Temperature and humidity profile for a single HF-001 test cycle",
+  "type": "object",
+  "required": ["cycle_steps"],
+  "properties": {
+    "cycle_steps": {
+      "type": "array",
+      "description": "Sequential steps in the humidity-freeze cycle",
+      "items": {
+        "type": "object",
+        "required": ["step_name", "target_temperature", "target_humidity", "duration_minutes"],
+        "properties": {
+          "step_name": {
+            "type": "string",
+            "enum": [
+              "ramp_to_humid_hot",
+              "dwell_humid_hot",
+              "ramp_to_freeze",
+              "dwell_freeze",
+              "ramp_to_ambient",
+              "dwell_ambient"
+            ]
+          },
+          "target_temperature": {
+            "type": "number",
+            "description": "Target temperature in Celsius"
+          },
+          "target_humidity": {
+            "type": "number",
+            "description": "Target relative humidity percentage",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "duration_minutes": {
+            "type": "integer",
+            "description": "Step duration in minutes",
+            "minimum": 0
+          },
+          "tolerance": {
+            "type": "object",
+            "properties": {
+              "temperature_tolerance": {
+                "type": "number",
+                "description": "Allowable temperature deviation in °C",
+                "default": 2
+              },
+              "humidity_tolerance": {
+                "type": "number",
+                "description": "Allowable humidity deviation in %",
+                "default": 3
+              }
+            }
+          }
+        }
+      }
+    },
+    "total_cycle_duration_minutes": {
+      "type": "integer",
+      "description": "Total duration of one complete cycle",
+      "minimum": 0
+    }
+  }
+}

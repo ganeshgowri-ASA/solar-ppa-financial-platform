@@ -14,6 +14,7 @@ A comprehensive, standalone Streamlit application for analyzing and modeling Sol
 6. **⚠️ Risk Assessment** - Comprehensive risk analysis across all project dimensions
 7. **📄 Report Generation** - Professional HTML/PDF reports with all findings
 8. **🤖 AI Insights** - Data-driven recommendations for project optimization
+9. **🧪 HF-001 Protocol Testing** - IEC 61215 MQT12 Humidity-Freeze qualification testing for PV modules
 
 ### Key Capabilities
 
@@ -38,15 +39,29 @@ solar-ppa-financial-platform/
 │   ├── 5_Financial_Modeling.py
 │   ├── 6_Risk_Assessment.py
 │   ├── 7_Report_Generation.py
-│   └── 8_AI_Insights.py
-└── utils/                          # Utility modules
+│   ├── 8_AI_Insights.py
+│   └── 9_HF001_Protocol_Testing.py  # HF-001 testing protocol
+├── utils/                          # Utility modules
+│   ├── __init__.py
+│   ├── config.py                   # Configuration constants
+│   ├── solar_calculations.py       # Solar energy calculations
+│   ├── financial_calculations.py   # Financial modeling
+│   ├── weather_data.py            # Weather data generation
+│   ├── risk_assessment.py         # Risk analysis
+│   └── report_generator.py        # Report generation
+├── protocols/                      # Testing protocols (IEC standards)
+│   └── hf-001/                     # Humidity-Freeze Protocol
+│       ├── __init__.py
+│       ├── protocol.py             # Protocol implementation
+│       ├── database.py             # Test data persistence
+│       ├── visualizations.py       # Plotly charts
+│       ├── schemas/                # JSON schemas
+│       ├── data/                   # SQLite database
+│       └── docs/                   # Protocol documentation
+└── tests/                          # Unit tests
     ├── __init__.py
-    ├── config.py                   # Configuration constants
-    ├── solar_calculations.py       # Solar energy calculations
-    ├── financial_calculations.py   # Financial modeling
-    ├── weather_data.py            # Weather data generation
-    ├── risk_assessment.py         # Risk analysis
-    └── report_generator.py        # Report generation
+    ├── test_hf001_protocol.py
+    └── test_hf001_database.py
 ```
 
 ## 🛠️ Installation
@@ -150,6 +165,35 @@ The app is configured with:
    - Get optimization recommendations
    - Prioritized action items
    - Implementation roadmap
+
+9. **HF-001 Protocol Testing** (Optional - for module qualification)
+   - Create new test with module information
+   - Run IEC 61215 MQT12 humidity-freeze cycles
+   - Monitor temperature/humidity data
+   - Analyze pre/post electrical parameters
+   - Generate QA reports and export test data
+
+### HF-001 Humidity-Freeze Testing
+
+The platform includes a comprehensive **IEC 61215 MQT12** testing module for PV module qualification:
+
+**Test Conditions:**
+- Temperature range: -40°C to +85°C
+- Humidity: 85% RH at high temperature
+- Standard: 10 cycles minimum
+- Pass criteria: ≤5% power degradation
+
+**Features:**
+- ✅ JSON schema validation for data integrity
+- ✅ SQLite database with complete traceability
+- ✅ Interactive temperature/humidity visualizations
+- ✅ Automated pass/fail evaluation
+- ✅ Pre/post electrical parameter comparison
+- ✅ QA report generation
+- ✅ Test data export (JSON/CSV)
+- ✅ Module test history tracking
+
+**Documentation:** See `protocols/hf-001/docs/README.md` for detailed protocol documentation.
 
 ## 🧮 Calculation Methodology
 
