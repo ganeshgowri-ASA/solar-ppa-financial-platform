@@ -8,6 +8,12 @@ from datetime import datetime
 
 st.set_page_config(page_title="Site Survey", page_icon="📍", layout="wide")
 
+# Initialize session state if needed
+if 'project_data' not in st.session_state:
+    st.session_state.project_data = {}
+if 'site_survey' not in st.session_state:
+    st.session_state.site_survey = {}
+
 # Custom CSS
 st.markdown("""
 <style>

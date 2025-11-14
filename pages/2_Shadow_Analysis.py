@@ -12,6 +12,14 @@ from utils import solar_calculations
 
 st.set_page_config(page_title="Shadow Analysis", page_icon="🌤️", layout="wide")
 
+# Initialize session state if needed
+if 'project_data' not in st.session_state:
+    st.session_state.project_data = {}
+if 'site_survey' not in st.session_state:
+    st.session_state.site_survey = {}
+if 'shadow_analysis' not in st.session_state:
+    st.session_state.shadow_analysis = {'obstacles': []}
+
 # Custom CSS
 st.markdown("""
 <style>

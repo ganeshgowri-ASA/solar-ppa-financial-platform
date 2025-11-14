@@ -12,6 +12,14 @@ from utils import weather_data
 
 st.set_page_config(page_title="Weather Integration", page_icon="🌦️", layout="wide")
 
+# Initialize session state if needed
+if 'project_data' not in st.session_state:
+    st.session_state.project_data = {}
+if 'site_survey' not in st.session_state:
+    st.session_state.site_survey = {}
+if 'weather_data' not in st.session_state:
+    st.session_state.weather_data = {}
+
 # Custom CSS
 st.markdown("""
 <style>
@@ -146,13 +154,13 @@ if 'monthly' in st.session_state.weather_data:
         xaxis_title="Month",
         yaxis=dict(
             title="Temperature (°C)",
-            titlefont=dict(color='#E74C3C'),
-            tickfont=dict(color='#E74C3C')
+            title_font=dict(color='#E74C3C'),
+            tick_font=dict(color='#E74C3C')
         ),
         yaxis2=dict(
             title="Cloud Cover (%)",
-            titlefont=dict(color='#3498DB'),
-            tickfont=dict(color='#3498DB'),
+            title_font=dict(color='#3498DB'),
+            tick_font=dict(color='#3498DB'),
             overlaying='y',
             side='right'
         ),
@@ -282,7 +290,7 @@ if weather_risk['hail_risk'] in ["Moderate", "High"]:
 if weather_risk['wind_risk'] == "High":
     recommendations.append(f"Design for wind speeds up to {weather_risk['design_wind_speed_mph']} mph")
 
-if annual_temp if 'monthly' in st.session_state.weather_data else 25 > 30:
+if (annual_temp if 'monthly' in st.session_state.weather_data else 25) > 30:
     recommendations.append("High temperatures expected - account for temperature coefficient losses")
 
 if recommendations:

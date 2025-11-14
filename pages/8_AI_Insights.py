@@ -12,6 +12,20 @@ from utils.config import AI_INSIGHT_CATEGORIES
 
 st.set_page_config(page_title="AI Insights", page_icon="🤖", layout="wide")
 
+# Initialize session state if needed
+if 'site_survey' not in st.session_state:
+    st.session_state.site_survey = {}
+if 'shadow_analysis' not in st.session_state:
+    st.session_state.shadow_analysis = {}
+if 'weather_data' not in st.session_state:
+    st.session_state.weather_data = {}
+if 'solar_potential' not in st.session_state:
+    st.session_state.solar_potential = {}
+if 'financial_model' not in st.session_state:
+    st.session_state.financial_model = {}
+if 'risk_assessment' not in st.session_state:
+    st.session_state.risk_assessment = {}
+
 # Custom CSS
 st.markdown("""
 <style>
